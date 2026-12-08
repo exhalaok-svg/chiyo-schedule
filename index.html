@@ -215,6 +215,7 @@
       font-weight: 500;
     }
     .tag.terra { background: #F5EDE0; color: var(--clay-d); }
+    .tag.points { background: #EAF3EC; color: #3A6F4A; }
 
     .desc {
       font-size: .82rem;
@@ -779,6 +780,17 @@
     lucide.createIcons();
   }
 
+  function getCoursePoints(c) {
+    const location = String(c.location || '').trim().toLowerCase();
+    if (location === 'online') return null;
+
+    const hours = parseFloat(c.duration);
+    if (!Number.isFinite(hours) || hours <= 0) return null;
+
+    const points = hours * 2;
+    return Number.isInteger(points) ? points : Number(points.toFixed(1));
+  }
+
   function buildCard(c, dateStr) {
     const isMock    = c.formId === 'DEMO';
     const hasForm   = c.formId && c.formId !== '-' && c.formId !== '';
@@ -788,6 +800,7 @@
     const desc      = c['課程介紹'] || '';
     const loc       = c.location || '';
     const showLoc   = loc && loc !== '教室';
+    const points    = getCoursePoints(c);
 
     // 請假狀態（enabled=1, teacher 符合, start_date≤日期≤end_date）
     const leaveRec = dateStr ? allLeaves.find(l => {
@@ -880,7 +893,10 @@
         ${displayTeacher ? `<div class="card-teacher">${photoHtml} ${displayTeacher}</div>` : ''}
       </div>
       <div class="card-body">
-        ${showLoc ? `<div class="meta-row"><span class="tag terra"><i data-lucide="map-pin"></i> ${loc}</span></div>` : ''}
+        ${(points !== null || showLoc) ? `<div class="meta-row">
+          ${points !== null ? `<span class="tag points"><i data-lucide="ticket"></i> 使用 ${points} 點</span>` : ''}
+          ${showLoc ? `<span class="tag terra"><i data-lucide="map-pin"></i> ${loc}</span>` : ''}
+        </div>` : ''}
         ${desc ? `<p class="desc">${desc}</p>` : ''}
         ${spotsHtml}
       </div>
