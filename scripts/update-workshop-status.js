@@ -210,6 +210,7 @@ function extractArraySource(html, constName) {
 
 function formatEntry(w) {
   const fields = [`name:${JSON.stringify(w.name)}`, `teacher:${JSON.stringify(w.teacher)}`, `date:${JSON.stringify(w.date)}`, `time:${JSON.stringify(w.time)}`];
+  if (w.cancelled) fields.push(`cancelled:true`);
   if (w.full) {
     fields.push(`full:true`);
     if (w.waitlist) fields.push(`waitlist:true`);

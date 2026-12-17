@@ -506,7 +506,7 @@
       desc:"從解剖邏輯深入理解骨盆失能如何牽動全身，透過精準評估、老師徒手結構引導，結合脈輪能量覺察，讓身體在正確力學下自然鬆沉。適合久坐、下背或膝蓋不適者。" },
     { name:"肩頸放鬆工作坊", teacher:"Dean", date:"2026/11/20", time:"15:00–18:00", total:6, spotsTaken:4, spotsLeft:2, formUrl:"https://forms.gle/TZa7YpF3keEG2H3q6",
       desc:"深入理解肩頸痠痛的真正成因與代償模式，透過精準評估、老師徒手結構引導，結合脈輪能量覺察與瑜伽體位，讓肩膀在正位下自然放鬆延展。適合長時間使用電腦或有肩頸不適者。" },
-    { name:"開髖工作坊", teacher:"Dean", date:"2026/12/18", time:"15:00–18:00", total:6, spotsTaken:2, spotsLeft:4, formUrl:"https://forms.gle/oyzTQDtrirGCcuwD7",
+    { name:"開髖工作坊", teacher:"Dean", date:"2026/12/18", time:"15:00–18:00", cancelled:true, total:6, spotsTaken:2, spotsLeft:4, formUrl:"https://forms.gle/oyzTQDtrirGCcuwD7",
       desc:"從解剖邏輯深入理解骨盆失能如何牽動全身，透過精準評估、老師徒手結構引導，結合脈輪能量覺察，讓身體在正確力學下自然鬆沉。適合久坐、下背或膝蓋不適者。" },
     { name:"肩頸放鬆工作坊", teacher:"Dean", date:"2026/12/25", time:"15:00–18:00", total:6, spotsTaken:4, spotsLeft:2, formUrl:"https://forms.gle/TZa7YpF3keEG2H3q6",
       desc:"深入理解肩頸痠痛的真正成因與代償模式，透過精準評估、老師徒手結構引導，結合脈輪能量覺察與瑜伽體位，讓肩膀在正位下自然放鬆延展。適合長時間使用電腦或有肩頸不適者。" },
@@ -638,8 +638,10 @@
         ? `<img class="teacher-photo" src="${photoSrc}" alt="${w.teacher}">`
         : '';
       const card = document.createElement('div');
-      card.className = 'ws-card';
-      const spotsHtml = w.full
+      card.className = 'ws-card' + (w.cancelled ? ' cancelled-card' : '');
+      const spotsHtml = w.cancelled
+        ? `<span class="tag cancelled-tag"><i data-lucide="ban"></i> 停課</span>`
+        : w.full
         ? `<span class="tag spots-urgent"><i data-lucide="clock"></i> 額滿${w.waitlist ? '・候補開放中' : ''}</span>`
         : w.spotsLeft !== undefined
           ? `<span class="tag ${w.spotsLeft <= 2 ? 'spots-urgent' : 'spots-ok'}"><i data-lucide="users"></i> 剩餘 ${w.spotsLeft} 名（${w.spotsTaken}／${w.total}）</span>`
@@ -653,7 +655,9 @@
           </div>` : ''}
           ${w.desc ? `<p class="ws-desc">${w.desc}</p>` : ''}
         </div>` : '';
-      const btnHtml = w.full && w.waitlist
+      const btnHtml = w.cancelled
+        ? `<span class="book-btn disabled">本次停課</span>`
+        : w.full && w.waitlist
         ? `<a class="book-btn" href="${w.formUrl}" target="_blank" rel="noopener">候補報名</a>`
         : w.full
           ? `<span class="book-btn disabled">額滿</span>`
